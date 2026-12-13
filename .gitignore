@@ -1,0 +1,9 @@
+# nada de perfis reais: só os modelos genéricos vão para o Git
+memories/
+skills/
+profiles/
+*.env
+.env
+auth.json
+config.yaml
+*.log
