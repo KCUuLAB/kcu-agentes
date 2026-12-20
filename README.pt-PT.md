@@ -6,7 +6,7 @@
 
 **A equipa de agentes de IA que usamos: quem faz o quê e como passam o trabalho.**
 
-[English](README.md) · **Português (Portugal)**
+[English](README.md) · **Português (Portugal)** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md)
 
 [▶️ YouTube](https://www.youtube.com/@KCUuLab) · [💬 Discord](https://discord.gg/PB48nVT9Ze) · [🎬 KCU Estúdio](https://whop.com/kcu-estudio-8e1c/) · [💡 Ideias](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)
 
@@ -36,25 +36,30 @@ Em vez de um só assistente que faz tudo, temos **vários agentes, cada um com u
 
 ## Os papéis
 
-| Papel | O que faz | Ferramentas |
-|---|---|---|
-| **Coordenador** | Recebe o pedido, regista-o com um ID, escolhe **um** especialista, junta a resposta e fala com a pessoa. | Registo de tarefas, mensagens para os outros agentes |
-| **Código** | Faz a alteração mínima num ramo, corre os testes e entrega o diff. | Terminal do projeto, Git local, testes |
-| **Revisor** | Confere o diff e as provas contra os critérios. Só pede nova prova se a que existe não chega. | Leitura do diff e das provas |
-| **QA** | Corre os testes num ambiente isolado e guarda a prova do que viu. | Dados de teste, capturas, scripts de ensaio |
-| **Produto** | Define prioridade, âmbito e critérios de aceitação. | Fila de trabalho, especificações |
-| **Versões** | Junta as novidades e as provas de cada versão, em rascunho. | Leitura do Git e dos relatórios de testes |
-| **Automações** | Desenha e ensaia rotinas (agendamentos, fluxos) num ambiente de teste. | Ferramenta de fluxos em modo de teste |
-| **Vídeo** | Leva um vídeo da ideia ao ficheiro final. | Edição local, FFmpeg |
-| **Imagem** | Direção visual e peças de imagem. | Geração de imagem local (ex.: ComfyUI) |
-| **Sites** | Desenha e entrega páginas em prévia local. | Navegador, servidor local |
-| **Copy** | Escreve textos prontos para revisão. | Só texto |
-| **Marketing** | Estratégia e campanhas em rascunho. | Só leitura de métricas, rascunhos |
-| **Métricas** | Mede e explica números sem escrever nas fontes. | Leitura agregada |
-| **Legislação** | Pesquisa legislação e prepara pedidos, com fontes citadas. | Pesquisa na web |
-| **Comunidade** | Filtra e resume o feedback, sem publicar. | Leitura de sugestões e tickets |
-| **YouTube** | Estratégia editorial de cada canal. | Leitura de estatísticas, rascunhos |
-| **Remoto (media)** | Corre trabalho pesado de imagem, vídeo e 3D noutro PC, só com as ferramentas de media. | ComfyUI, Blender; sem terminal |
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/team-static.svg"><img src="img/team.svg" width="100%" alt="As mascotes da equipa, com o coordenador ao centro"></picture></p>
+
+| | Papel | O que faz | Ferramentas |
+|:---:|---|---|---|
+| <img src="img/agentes/kcu.webp" width="72" height="72" alt="Coordenador"> | **Coordenador** | Recebe o pedido, regista-o com um ID, escolhe **um** especialista, junta a resposta e fala com a pessoa. | Registo de tarefas, mensagens para os outros agentes |
+| <img src="img/agentes/codigo.webp" width="72" height="72" alt="Código"> | **Código** | Faz a alteração mínima num ramo, corre os testes e entrega o diff. | Terminal do projeto, Git local, testes |
+| <img src="img/agentes/revisor.webp" width="72" height="72" alt="Revisor"> | **Revisor** | Confere o diff e as provas contra os critérios. Só pede nova prova se a que existe não chega. | Leitura do diff e das provas |
+| <img src="img/agentes/qa.webp" width="72" height="72" alt="QA"> | **QA** | Corre os testes num ambiente isolado e guarda a prova do que viu. | Dados de teste, capturas, scripts de ensaio |
+| <img src="img/agentes/produto.webp" width="72" height="72" alt="Produto"> | **Produto** | Define prioridade, âmbito e critérios de aceitação. | Fila de trabalho, especificações |
+| <img src="img/agentes/versoes.webp" width="72" height="72" alt="Versões"> | **Versões** | Junta as novidades e as provas de cada versão, em rascunho. | Leitura do Git e dos relatórios de testes |
+| <img src="img/agentes/automacoes.webp" width="72" height="72" alt="Automações"> | **Automações** | Desenha e ensaia rotinas (agendamentos, fluxos) num ambiente de teste. | Ferramenta de fluxos em modo de teste |
+| <img src="img/agentes/video.webp" width="72" height="72" alt="Vídeo"> | **Vídeo** | Leva um vídeo da ideia ao ficheiro final. | Edição local, FFmpeg |
+| <img src="img/agentes/imagem.webp" width="72" height="72" alt="Imagem"> | **Imagem** | Direção visual e peças de imagem. | Geração de imagem local (ex.: ComfyUI) |
+| <img src="img/agentes/sites.webp" width="72" height="72" alt="Sites"> | **Sites** | Desenha e entrega páginas em prévia local. | Navegador, servidor local |
+| <img src="img/agentes/copy.webp" width="72" height="72" alt="Copy"> | **Copy** | Escreve textos prontos para revisão. | Só texto |
+| <img src="img/agentes/marketing.webp" width="72" height="72" alt="Marketing"> | **Marketing** | Estratégia e campanhas em rascunho. | Só leitura de métricas, rascunhos |
+| <img src="img/agentes/metricas.webp" width="72" height="72" alt="Métricas"> | **Métricas** | Mede e explica números sem escrever nas fontes. | Leitura agregada |
+| <img src="img/agentes/legislacao.webp" width="72" height="72" alt="Legislação"> | **Legislação** | Pesquisa legislação e prepara pedidos, com fontes citadas. | Pesquisa na web |
+| <img src="img/agentes/comunidade.webp" width="72" height="72" alt="Comunidade"> | **Comunidade** | Filtra e resume o feedback, sem publicar. | Leitura de sugestões e tickets |
+| <img src="img/agentes/youtube.webp" width="72" height="72" alt="YouTube"> | **YouTube** | Estratégia editorial de cada canal. | Leitura de estatísticas, rascunhos |
+| <img src="img/agentes/remoto.webp" width="72" height="72" alt="Remoto (media)"> | **Remoto (media)** | Corre trabalho pesado de imagem, vídeo e 3D noutro PC, só com as ferramentas de media. | ComfyUI, Blender; sem terminal |
+| <img src="img/agentes/chatgpt.webp" width="72" height="72" alt="Conselheiro"> | **Conselheiro** | Dá uma segunda opinião sobre um plano antes de o trabalho começar. | Só leitura do plano |
+| <img src="img/agentes/canaldark.webp" width="72" height="72" alt="Canal Dark"> | **Canal Dark** | Estratégia e ideias para vídeos sem rosto. | Pesquisa, rascunhos |
+| <img src="img/agentes/estudiokcu.webp" width="72" height="72" alt="Trio do KCU Estúdio"> <img src="img/agentes/estudiocodigo.webp" width="72" height="72" alt="Trio do KCU Estúdio"> <img src="img/agentes/estudiorevisor.webp" width="72" height="72" alt="Trio do KCU Estúdio"> | **Trio do KCU Estúdio** | Um coordenador, um programador e um revisor dedicados a um só produto. | As do papel de cada um, só nesse projeto |
 
 Não precisas de todos: começa com **coordenador, código, revisor e QA** e acrescenta os outros quando houver trabalho para eles.
 

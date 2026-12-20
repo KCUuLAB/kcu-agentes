@@ -6,7 +6,7 @@
 
 **The team of AI agents we use: who does what and how they hand work over.**
 
-**English** · [Português (Portugal)](README.pt-PT.md)
+**English** · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md)
 
 [▶️ YouTube](https://www.youtube.com/@KCUuLab) · [💬 Discord](https://discord.gg/PB48nVT9Ze) · [🎬 KCU Estúdio](https://whop.com/kcu-estudio-8e1c/) · [💡 Ideas](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)
 
@@ -36,25 +36,30 @@ Instead of one assistant that does everything, we have **several agents, each wi
 
 ## The roles
 
-| Role | What it does | Tools |
-|---|---|---|
-| **Coordinator** | Receives the request, logs it with an ID, picks **one** specialist, gathers the answer and talks to the person. | Task log, messages to the other agents |
-| **Code** | Makes the smallest change on a branch, runs the tests and hands over the diff. | Project terminal, local Git, tests |
-| **Reviewer** | Checks the diff and the evidence against the criteria. Only asks for new evidence if what exists is not enough. | Reading the diff and the evidence |
-| **QA** | Runs the tests in an isolated environment and keeps the evidence of what it saw. | Test data, screenshots, test scripts |
-| **Product** | Sets priority, scope and acceptance criteria. | Work queue, specifications |
-| **Releases** | Gathers the news and the evidence for each release, as a draft. | Reading Git and the test reports |
-| **Automations** | Designs and rehearses routines (schedules, flows) in a test environment. | Workflow tool in test mode |
-| **Video** | Takes a video from the idea to the final file. | Local editing, FFmpeg |
-| **Image** | Visual direction and image pieces. | Local image generation (e.g. ComfyUI) |
-| **Sites** | Designs and delivers pages in a local preview. | Browser, local server |
-| **Copy** | Writes texts ready for review. | Text only |
-| **Marketing** | Strategy and campaigns, as drafts. | Read-only metrics, drafts |
-| **Metrics** | Measures and explains numbers without writing to the sources. | Aggregated reading |
-| **Legislation** | Researches legislation and prepares requests, with cited sources. | Web search |
-| **Community** | Filters and summarises feedback, without publishing. | Reading suggestions and tickets |
-| **YouTube** | Editorial strategy for each channel. | Reading statistics, drafts |
-| **Remote (media)** | Runs heavy image, video and 3D work on another PC, with only the media tools. | ComfyUI, Blender; no terminal |
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/team-static.svg"><img src="img/team.svg" width="100%" alt="The team's mascots, with the coordinator in the middle"></picture></p>
+
+| | Role | What it does | Tools |
+|:---:|---|---|---|
+| <img src="img/agentes/kcu.webp" width="72" height="72" alt="Coordinator"> | **Coordinator** | Receives the request, logs it with an ID, picks **one** specialist, gathers the answer and talks to the person. | Task log, messages to the other agents |
+| <img src="img/agentes/codigo.webp" width="72" height="72" alt="Code"> | **Code** | Makes the smallest change on a branch, runs the tests and hands over the diff. | Project terminal, local Git, tests |
+| <img src="img/agentes/revisor.webp" width="72" height="72" alt="Reviewer"> | **Reviewer** | Checks the diff and the evidence against the criteria. Only asks for new evidence if what exists is not enough. | Reading the diff and the evidence |
+| <img src="img/agentes/qa.webp" width="72" height="72" alt="QA"> | **QA** | Runs the tests in an isolated environment and keeps the evidence of what it saw. | Test data, screenshots, test scripts |
+| <img src="img/agentes/produto.webp" width="72" height="72" alt="Product"> | **Product** | Sets priority, scope and acceptance criteria. | Work queue, specifications |
+| <img src="img/agentes/versoes.webp" width="72" height="72" alt="Releases"> | **Releases** | Gathers the news and the evidence for each release, as a draft. | Reading Git and the test reports |
+| <img src="img/agentes/automacoes.webp" width="72" height="72" alt="Automations"> | **Automations** | Designs and rehearses routines (schedules, flows) in a test environment. | Workflow tool in test mode |
+| <img src="img/agentes/video.webp" width="72" height="72" alt="Video"> | **Video** | Takes a video from the idea to the final file. | Local editing, FFmpeg |
+| <img src="img/agentes/imagem.webp" width="72" height="72" alt="Image"> | **Image** | Visual direction and image pieces. | Local image generation (e.g. ComfyUI) |
+| <img src="img/agentes/sites.webp" width="72" height="72" alt="Sites"> | **Sites** | Designs and delivers pages in a local preview. | Browser, local server |
+| <img src="img/agentes/copy.webp" width="72" height="72" alt="Copy"> | **Copy** | Writes texts ready for review. | Text only |
+| <img src="img/agentes/marketing.webp" width="72" height="72" alt="Marketing"> | **Marketing** | Strategy and campaigns, as drafts. | Read-only metrics, drafts |
+| <img src="img/agentes/metricas.webp" width="72" height="72" alt="Metrics"> | **Metrics** | Measures and explains numbers without writing to the sources. | Aggregated reading |
+| <img src="img/agentes/legislacao.webp" width="72" height="72" alt="Legislation"> | **Legislation** | Researches legislation and prepares requests, with cited sources. | Web search |
+| <img src="img/agentes/comunidade.webp" width="72" height="72" alt="Community"> | **Community** | Filters and summarises feedback, without publishing. | Reading suggestions and tickets |
+| <img src="img/agentes/youtube.webp" width="72" height="72" alt="YouTube"> | **YouTube** | Editorial strategy for each channel. | Reading statistics, drafts |
+| <img src="img/agentes/remoto.webp" width="72" height="72" alt="Remote (media)"> | **Remote (media)** | Runs heavy image, video and 3D work on another PC, with only the media tools. | ComfyUI, Blender; no terminal |
+| <img src="img/agentes/chatgpt.webp" width="72" height="72" alt="Adviser"> | **Adviser** | Gives a second opinion on a plan before the work starts. | Reading the plan only |
+| <img src="img/agentes/canaldark.webp" width="72" height="72" alt="Dark channel"> | **Dark channel** | Strategy and ideas for faceless videos. | Research, drafts |
+| <img src="img/agentes/estudiokcu.webp" width="72" height="72" alt="KCU Estúdio trio"> <img src="img/agentes/estudiocodigo.webp" width="72" height="72" alt="KCU Estúdio trio"> <img src="img/agentes/estudiorevisor.webp" width="72" height="72" alt="KCU Estúdio trio"> | **KCU Estúdio trio** | A coordinator, a coder and a reviewer dedicated to one product. | Those of each role, only on that project |
 
 You do not need all of them. Start with **coordinator, code, reviewer and QA** and add the others when there is work for them.
 
