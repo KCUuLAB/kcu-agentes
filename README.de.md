@@ -18,6 +18,7 @@
 <summary><kbd>Inhalt</kbd></summary>
 
 - [Die Idee](#die-idee)
+- [Mit vier beginnen](#mit-vier-beginnen)
 - [Die Rollen](#die-rollen)
 - [Wie die Arbeit weitergegeben wird](#wie-die-arbeit-weitergegeben-wird)
 - [Regeln des Teams](#regeln-des-teams)
@@ -28,38 +29,57 @@
 
 </details>
 
-> **Das ist eine Idee, kein Produkt.** So organisieren wir unsere eigenen Agenten. Sie steht hier kostenlos für alle, die sie übernehmen und anpassen möchten. Ohne Support und ohne Gewähr.
+> **So organisieren wir unsere eigenen Agenten.** Nimm, was zu dir passt. Kostenlos für den persönlichen Gebrauch. Ohne Support und ohne Gewähr.
 
 ## Die Idee
 
 Statt eines Assistenten, der alles macht, haben wir **mehrere Agenten, jeder mit einer Rolle**, einem Modell und nur den Werkzeugen, die er braucht. Jeder Agent ist ein Profil von [Hermes Agent](https://github.com/NousResearch/hermes-agent) mit eigener Identität (`SOUL.md`), Gedächtnis und Rechten. Ein **Koordinator** nimmt die Anfragen an und gibt sie an den weiter, der sich auskennt.
 
+## Mit vier beginnen
+
+Du brauchst [Hermes Agent](https://hermes-agent.nousresearch.com/docs/), installiert und mit einem eingerichteten Modell. Jeder Befehl legt einen Agenten an:
+
+```bash
+hermes profile create coordenador --clone --description "Receives requests and chooses who does them"
+hermes profile create codigo --clone --description "Changes the project on a branch and runs the tests"
+hermes profile create revisor --clone --description "Checks the result and the evidence"
+hermes profile create qa --clone --description "Tests in an isolated environment"
+```
+
+Kopiere dann jede Vorlage aus dem Ordner [`modelos/`](modelos) (auf Portugiesisch) in die `SOUL.md` des gleichnamigen Profils und sprich mit dem ersten:
+
+```bash
+hermes -p coordenador
+```
+
+Bitte um etwas Kleines, zum Beispiel „korrigiere einen Tippfehler in der README“. Es klappt, wenn er die Anfrage erfasst, sie an einen einzigen Agenten gibt und mit dem Beleg antwortet.
+
 ## Die Rollen
 
 <p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/team-static.svg"><img src="img/team.svg" width="100%" alt="Die Maskottchen des Teams, mit dem Koordinator in der Mitte"></picture></p>
 
-| | Rolle | Was sie macht | Werkzeuge |
-|:---:|---|---|---|
-| <img src="img/agentes/kcu.webp" width="72" height="72" alt="Koordinator"> | **Koordinator** | Nimmt die Anfrage an, erfasst sie mit einer ID, wählt **einen** Spezialisten, stellt die Antwort zusammen und spricht mit der Person. | Aufgabenprotokoll, Nachrichten an die anderen Agenten |
-| <img src="img/agentes/codigo.webp" width="72" height="72" alt="Code"> | **Code** | Macht die kleinste Änderung auf einem Branch, führt die Tests aus und übergibt den Diff. | Projektterminal, lokales Git, Tests |
-| <img src="img/agentes/revisor.webp" width="72" height="72" alt="Prüfer"> | **Prüfer** | Prüft Diff und Belege anhand der Kriterien. Verlangt nur dann neue Belege, wenn die vorhandenen nicht reichen. | Lesen von Diff und Belegen |
-| <img src="img/agentes/qa.webp" width="72" height="72" alt="QA"> | **QA** | Führt die Tests in einer isolierten Umgebung aus und bewahrt den Beleg dessen auf, was er gesehen hat. | Testdaten, Screenshots, Testskripte |
-| <img src="img/agentes/produto.webp" width="72" height="72" alt="Produkt"> | **Produkt** | Legt Priorität, Umfang und Abnahmekriterien fest. | Arbeitsliste, Spezifikationen |
-| <img src="img/agentes/versoes.webp" width="72" height="72" alt="Versionen"> | **Versionen** | Sammelt Neuerungen und Belege jeder Version als Entwurf. | Lesen von Git und Testberichten |
-| <img src="img/agentes/automacoes.webp" width="72" height="72" alt="Automatisierungen"> | **Automatisierungen** | Entwirft und probt Abläufe (Zeitpläne, Workflows) in einer Testumgebung. | Workflow-Werkzeug im Testmodus |
-| <img src="img/agentes/video.webp" width="72" height="72" alt="Video"> | **Video** | Bringt ein Video von der Idee zur fertigen Datei. | Lokaler Schnitt, FFmpeg |
-| <img src="img/agentes/imagem.webp" width="72" height="72" alt="Bild"> | **Bild** | Visuelle Leitung und Bildmaterial. | Lokale Bilderzeugung (z. B. ComfyUI) |
-| <img src="img/agentes/sites.webp" width="72" height="72" alt="Websites"> | **Websites** | Gestaltet und liefert Seiten in einer lokalen Vorschau. | Browser, lokaler Server |
-| <img src="img/agentes/copy.webp" width="72" height="72" alt="Texte"> | **Texte** | Schreibt Texte, die bereit zur Durchsicht sind. | Nur Text |
-| <img src="img/agentes/marketing.webp" width="72" height="72" alt="Marketing"> | **Marketing** | Strategie und Kampagnen als Entwurf. | Kennzahlen nur lesend, Entwürfe |
-| <img src="img/agentes/metricas.webp" width="72" height="72" alt="Kennzahlen"> | **Kennzahlen** | Misst und erklärt Zahlen, ohne in die Quellen zu schreiben. | Zusammengefasste Daten lesen |
-| <img src="img/agentes/legislacao.webp" width="72" height="72" alt="Recht"> | **Recht** | Recherchiert Gesetze und bereitet Anträge vor, mit Quellenangaben. | Websuche |
-| <img src="img/agentes/comunidade.webp" width="72" height="72" alt="Community"> | **Community** | Filtert und fasst Rückmeldungen zusammen, ohne zu veröffentlichen. | Lesen von Vorschlägen und Tickets |
-| <img src="img/agentes/youtube.webp" width="72" height="72" alt="YouTube"> | **YouTube** | Redaktionelle Strategie für jeden Kanal. | Lesen von Statistiken, Entwürfe |
-| <img src="img/agentes/remoto.webp" width="72" height="72" alt="Remote (Medien)"> | **Remote (Medien)** | Erledigt schwere Bild-, Video- und 3D-Arbeit auf einem anderen PC, nur mit den Medienwerkzeugen. | ComfyUI, Blender; kein Terminal |
-| <img src="img/agentes/chatgpt.webp" width="72" height="72" alt="Berater"> | **Berater** | Gibt eine zweite Meinung zu einem Plan, bevor die Arbeit beginnt. | Nur den Plan lesen |
-| <img src="img/agentes/canaldark.webp" width="72" height="72" alt="Dark-Kanal"> | **Dark-Kanal** | Strategie und Ideen für Videos ohne Gesicht. | Recherche, Entwürfe |
-| <img src="img/agentes/estudiokcu.webp" width="72" height="72" alt="KCU-Estúdio-Trio"> <img src="img/agentes/estudiocodigo.webp" width="72" height="72" alt="KCU-Estúdio-Trio"> <img src="img/agentes/estudiorevisor.webp" width="72" height="72" alt="KCU-Estúdio-Trio"> | **KCU-Estúdio-Trio** | Ein Koordinator, ein Programmierer und ein Prüfer für ein einziges Produkt. | Die der jeweiligen Rolle, nur in diesem Projekt |
+| Rolle | Was sie macht | Werkzeuge |
+|:---:|---|---|
+| <img src="img/agentes/kcu.webp" width="72" height="72" alt="Koordinator"><br/><b>Koordinator</b> | Nimmt die Anfrage an, erfasst sie mit einer ID, wählt **einen** Spezialisten, stellt die Antwort zusammen und spricht mit der Person. | Aufgabenprotokoll, Nachrichten an die anderen Agenten |
+| <img src="img/agentes/codigo.webp" width="72" height="72" alt="Code"><br/><b>Code</b> | Macht die kleinste Änderung auf einem Branch, führt die Tests aus und übergibt den Diff. | Projektterminal, lokales Git, Tests |
+| <img src="img/agentes/revisor.webp" width="72" height="72" alt="Prüfer"><br/><b>Prüfer</b> | Prüft Diff und Belege anhand der Kriterien. Verlangt nur dann neue Belege, wenn die vorhandenen nicht reichen. | Lesen von Diff und Belegen |
+| <img src="img/agentes/qa.webp" width="72" height="72" alt="QA"><br/><b>QA</b> | Führt die Tests in einer isolierten Umgebung aus und bewahrt den Beleg dessen auf, was er gesehen hat. | Testdaten, Screenshots, Testskripte |
+| <img src="img/agentes/produto.webp" width="72" height="72" alt="Produkt"><br/><b>Produkt</b> | Legt Priorität, Umfang und Abnahmekriterien fest. | Arbeitsliste, Spezifikationen |
+| <img src="img/agentes/versoes.webp" width="72" height="72" alt="Versionen"><br/><b>Versionen</b> | Sammelt Neuerungen und Belege jeder Version als Entwurf. | Lesen von Git und Testberichten |
+| <img src="img/agentes/automacoes.webp" width="72" height="72" alt="Automatisierungen"><br/><b>Automatisierungen</b> | Entwirft und probt Abläufe (Zeitpläne, Workflows) in einer Testumgebung. | Workflow-Werkzeug im Testmodus |
+| <img src="img/agentes/video.webp" width="72" height="72" alt="Video"><br/><b>Video</b> | Bringt ein Video von der Idee zur fertigen Datei. | Lokaler Schnitt, FFmpeg |
+| <img src="img/agentes/imagem.webp" width="72" height="72" alt="Bild"><br/><b>Bild</b> | Visuelle Leitung und Bildmaterial. | Lokale Bilderzeugung (z. B. ComfyUI) |
+| <img src="img/agentes/sites.webp" width="72" height="72" alt="Websites"><br/><b>Websites</b> | Gestaltet und liefert Seiten in einer lokalen Vorschau. | Browser, lokaler Server |
+| <img src="img/agentes/copy.webp" width="72" height="72" alt="Texte"><br/><b>Texte</b> | Schreibt Texte, die bereit zur Durchsicht sind. | Nur Text |
+| <img src="img/agentes/marketing.webp" width="72" height="72" alt="Marketing"><br/><b>Marketing</b> | Strategie und Kampagnen als Entwurf. | Kennzahlen nur lesend, Entwürfe |
+| <img src="img/agentes/metricas.webp" width="72" height="72" alt="Kennzahlen"><br/><b>Kennzahlen</b> | Misst und erklärt Zahlen, ohne in die Quellen zu schreiben. | Zusammengefasste Daten lesen |
+| <img src="img/agentes/legislacao.webp" width="72" height="72" alt="Recht"><br/><b>Recht</b> | Recherchiert Gesetze und bereitet Anträge vor, mit Quellenangaben. | Websuche |
+| <img src="img/agentes/comunidade.webp" width="72" height="72" alt="Community"><br/><b>Community</b> | Filtert und fasst Rückmeldungen zusammen, ohne zu veröffentlichen. | Lesen von Vorschlägen und Tickets |
+| <img src="img/agentes/youtube.webp" width="72" height="72" alt="YouTube"><br/><b>YouTube</b> | Redaktionelle Strategie für jeden Kanal. | Lesen von Statistiken, Entwürfe |
+| <img src="img/agentes/remoto.webp" width="72" height="72" alt="Remote (Medien)"><br/><b>Remote (Medien)</b> | Erledigt schwere Bild-, Video- und 3D-Arbeit auf einem anderen PC, nur mit den Medienwerkzeugen. | ComfyUI, Blender; kein Terminal |
+| <img src="img/agentes/chatgpt.webp" width="72" height="72" alt="Berater"><br/><b>Berater</b> | Gibt eine zweite Meinung zu einem Plan, bevor die Arbeit beginnt. | Nur den Plan lesen |
+| <img src="img/agentes/canaldark.webp" width="72" height="72" alt="Dark-Kanal"><br/><b>Dark-Kanal</b> | Strategie und Ideen für Videos ohne Gesicht. | Recherche, Entwürfe |
+| <img src="img/agentes/estudiokcu.webp" width="72" height="72" alt="KCU-Estúdio-Trio"> <img src="img/agentes/estudiocodigo.webp" width="72" height="72" alt="KCU-Estúdio-Trio"> <img src="img/agentes/estudiorevisor.webp" width="72" height="72" alt="KCU-Estúdio-Trio"><br/><b>KCU-Estúdio-Trio</b> | Ein Koordinator, ein Programmierer und ein Prüfer für ein einziges Produkt. | Die der jeweiligen Rolle, nur in diesem Projekt |
 
 Du brauchst nicht alle. Beginne mit **Koordinator, Code, Prüfer und QA** und nimm die anderen dazu, wenn es Arbeit für sie gibt.
 
@@ -116,14 +136,14 @@ Im Ordner [`modelos/`](modelos) liegen Beispielvorlagen, von Grund auf geschrieb
 
 ## Werkzeuge
 
-| Werkzeug | Wofür | Offizieller Link |
-|---|---|---|
-| **Hermes Agent** | Die Profile, das Gedächtnis, die Nachrichten zwischen Agenten und die Räume | [github.com/NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) · [Dokumentation](https://hermes-agent.nousresearch.com/docs/) |
-| **Claude Code** | Coding-Agent im Terminal | [github.com/anthropics/claude-code](https://github.com/anthropics/claude-code) |
-| **Codex CLI** | Coding-Agent im Terminal (OpenAI) | [github.com/openai/codex](https://github.com/openai/codex) |
-| **Gemini CLI** | Agent im Terminal (Google) | [github.com/google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) |
-| **OmniRoute** | Eine einzige OpenAI-kompatible Adresse für mehrere Modellanbieter | [github.com/cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) |
-| **ComfyUI** | KI-Bilder und -Videos, lokal ausgeführt | [github.com/comfyanonymous/ComfyUI](https://github.com/comfyanonymous/ComfyUI) |
+| Werkzeug | Wofür |
+|---|---|
+| **[Hermes Agent](https://github.com/NousResearch/hermes-agent)** | Die Profile, das Gedächtnis, die Nachrichten zwischen Agenten und die Räume |
+| **[Claude Code](https://github.com/anthropics/claude-code)** | Coding-Agent im Terminal |
+| **[Codex CLI](https://github.com/openai/codex)** | Coding-Agent im Terminal (OpenAI) |
+| **[Gemini CLI](https://github.com/google-gemini/gemini-cli)** | Agent im Terminal (Google) |
+| **[OmniRoute](https://github.com/cheaper-inference/OmniRoute)** | Eine einzige OpenAI-kompatible Adresse für mehrere Modellanbieter |
+| **[ComfyUI](https://github.com/comfyanonymous/ComfyUI)** | KI-Bilder und -Videos, lokal ausgeführt |
 
 <div align="right">
 
